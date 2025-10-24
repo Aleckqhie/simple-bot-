@@ -1,0 +1,601 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xml xmlns="http://www.w3.org/1999/xhtml">
+  
+  <variables>
+    <variable id="startingBalance">StartingBalance</variable>
+    <variable id="currentBalance">CurrentBalance</variable>
+    <variable id="maxDailyLossPercent">MaxDailyLossPercent</variable>
+    <variable id="maxDailyProfitPercent">MaxDailyProfitPercent</variable>
+    <variable id="softProfitTargetPercent">SoftProfitTargetPercent</variable>
+    <variable id="maxDailyLoss">MaxDailyLoss</variable>
+    <variable id="maxDailyProfit">MaxDailyProfit</variable>
+    <variable id="softProfitTarget">SoftProfitTarget</variable>
+    <variable id="totalProfitVar">TotalProfitVar</variable>
+    
+    <variable id="stakeAmount">StakeAmount</variable>
+    <variable id="riskPercent">RiskPercent</variable>
+    <variable id="minStake">MinStake</variable>
+    
+    <variable id="tradeCount">TradeCount</variable>
+    <variable id="maxDailyTrades">MaxDailyTrades</variable>
+    <variable id="stopTrading">StopTrading</variable>
+    
+    <variable id="marketRegime">MarketRegime</variable>
+    <variable id="pauseOnNews">PauseOnNews</variable>
+    <variable id="tradingStartHour">TradingStartHour</variable>
+    <variable id="tradingEndHour">TradingEndHour</variable>
+    
+    <variable id="winCount">WinCount</variable>
+    <variable id="lossCount">LossCount</variable>
+    <variable id="currentWinRate">CurrentWinRate</variable>
+    <variable id="errorCount">ErrorCount</variable>
+    
+    <variable id="lastTradeResult">LastTradeResult</variable>
+    <variable id="lastProfitAmount">LastProfitAmount</variable>
+  </variables>
+
+  <block type="procedures_defnoreturn" id="init_procedure" x="0" y="0">
+    <field name="NAME">Initialize Bot</field>
+    <statement name="STACK">
+      
+      <block type="variables_set">
+        <field name="VAR" id="startingBalance">StartingBalance</field>
+        <value name="VALUE">
+          <block type="balance">
+            <field name="BALANCE_TYPE">number</field>
+          </block>
+        </value>
+        <next>
+          
+          <block type="variables_set">
+            <field name="VAR" id="riskPercent">RiskPercent</field>
+            <value name="VALUE">
+              <block type="math_number">
+                <field name="NUM">0.02</field>
+              </block>
+            </value>
+            <next>
+              <block type="variables_set">
+                <field name="VAR" id="maxDailyLossPercent">MaxDailyLossPercent</field>
+                <value name="VALUE">
+                  <block type="math_number">
+                    <field name="NUM">0.08</field>
+                  </block>
+                </value>
+                <next>
+                  <block type="variables_set">
+                    <field name="VAR" id="maxDailyProfitPercent">MaxDailyProfitPercent</field>
+                    <value name="VALUE">
+                      <block type="math_number">
+                        <field name="NUM">0.10</field>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="variables_set">
+                        <field name="VAR" id="softProfitTargetPercent">SoftProfitTargetPercent</field>
+                        <value name="VALUE">
+                          <block type="math_number">
+                            <field name="NUM">0.08</field>
+                          </block>
+                        </value>
+                        <next>
+                          
+                          <block type="variables_set">
+                            <field name="VAR" id="minStake">MinStake</field>
+                            <value name="VALUE">
+                              <block type="math_number">
+                                <field name="NUM">0.35</field>
+                              </block>
+                            </value>
+                            <next>
+                              
+                              <block type="variables_set">
+                                <field name="VAR" id="maxDailyLoss">MaxDailyLoss</field>
+                                <value name="VALUE">
+                                  <block type="math_arithmetic">
+                                    <field name="OP">MULTIPLY</field>
+                                    <value name="A">
+                                      <block type="variables_get">
+                                        <field name="VAR" id="startingBalance">StartingBalance</field>
+                                      </block>
+                                    </value>
+                                    <value name="B">
+                                      <block type="variables_get">
+                                        <field name="VAR" id="maxDailyLossPercent">MaxDailyLossPercent</field>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </value>
+                                <next>
+                                  <block type="variables_set">
+                                    <field name="VAR" id="maxDailyProfit">MaxDailyProfit</field>
+                                    <value name="VALUE">
+                                      <block type="math_arithmetic">
+                                        <field name="OP">MULTIPLY</field>
+                                        <value name="A">
+                                          <block type="variables_get">
+                                            <field name="VAR" id="startingBalance">StartingBalance</field>
+                                          </block>
+                                        </value>
+                                        <value name="B">
+                                          <block type="variables_get">
+                                            <field name="VAR" id="maxDailyProfitPercent">MaxDailyProfitPercent</field>
+                                          </block>
+                                        </value>
+                                      </block>
+                                    </value>
+                                    <next>
+                                      <block type="variables_set">
+                                        <field name="VAR" id="softProfitTarget">SoftProfitTarget</field>
+                                        <value name="VALUE">
+                                          <block type="math_arithmetic">
+                                            <field name="OP">MULTIPLY</field>
+                                            <value name="A">
+                                              <block type="variables_get">
+                                                <field name="VAR" id="startingBalance">StartingBalance</field>
+                                              </block>
+                                            </value>
+                                            <value name="B">
+                                              <block type="variables_get">
+                                                <field name="VAR" id="softProfitTargetPercent">SoftProfitTargetPercent</field>
+                                              </block>
+                                            </value>
+                                          </block>
+                                        </value>
+                                        <next>
+                                          
+                                          <block type="variables_set">
+                                            <field name="VAR" id="maxDailyTrades">MaxDailyTrades</field>
+                                            <value name="VALUE">
+                                              <block type="math_number">
+                                                <field name="NUM">8</field>
+                                              </block>
+                                            </value>
+                                            <next>
+                                              
+                                              <block type="variables_set">
+                                                <field name="VAR" id="marketRegime">MarketRegime</field>
+                                                <value name="VALUE">
+                                                  <block type="text">
+                                                    <field name="TEXT">RANGING</field>
+                                                  </block>
+                                                </value>
+                                                <next>
+                                                  <block type="variables_set">
+                                                    <field name="VAR" id="pauseOnNews">PauseOnNews</field>
+                                                    <value name="VALUE">
+                                                      <block type="logic_boolean">
+                                                        <field name="BOOL">TRUE</field>
+                                                      </block>
+                                                    </value>
+                                                    <next>
+                                                      <block type="variables_set">
+                                                        <field name="VAR" id="tradingStartHour">TradingStartHour</field>
+                                                        <value name="VALUE">
+                                                          <block type="math_number">
+                                                            <field name="NUM">8</field>
+                                                          </block>
+                                                        </value>
+                                                        <next>
+                                                          <block type="variables_set">
+                                                            <field name="VAR" id="tradingEndHour">TradingEndHour</field>
+                                                            <value name="VALUE">
+                                                              <block type="math_number">
+                                                                <field name="NUM">20</field>
+                                                              </block>
+                                                            </value>
+                                                            <next>
+                                                              
+                                                              <block type="variables_set">
+                                                                <field name="VAR" id="tradeCount">TradeCount</field>
+                                                                <value name="VALUE">
+                                                                  <block type="math_number">
+                                                                    <field name="NUM">0</field>
+                                                                  </block>
+                                                                </value>
+                                                                <next>
+                                                                  <block type="variables_set">
+                                                                    <field name="VAR" id="winCount">WinCount</field>
+                                                                    <value name="VALUE">
+                                                                      <block type="math_number">
+                                                                        <field name="NUM">0</field>
+                                                                      </block>
+                                                                    </value>
+                                                                    <next>
+                                                                      <block type="variables_set">
+                                                                        <field name="VAR" id="lossCount">LossCount</field>
+                                                                        <value name="VALUE">
+                                                                          <block type="math_number">
+                                                                            <field name="NUM">0</field>
+                                                                          </block>
+                                                                        </value>
+                                                                        <next>
+                                                                          <block type="variables_set">
+                                                                            <field name="VAR" id="errorCount">ErrorCount</field>
+                                                                            <value name="VALUE">
+                                                                              <block type="math_number">
+                                                                                <field name="NUM">0</field>
+                                                                              </block>
+                                                                            </value>
+                                                                            <next>
+                                                                              <block type="variables_set">
+                                                                                <field name="VAR" id="stopTrading">StopTrading</field>
+                                                                                <value name="VALUE">
+                                                                                  <block type="logic_boolean">
+                                                                                    <field name="BOOL">FALSE</field>
+                                                                                  </block>
+                                                                                </value>
+                                                                                <next>
+                                                                                  
+                                                                                  <block type="text_print">
+                                                                                    <value name="TEXT">
+                                                                                      <block type="text">
+                                                                                        <field name="TEXT">╔════════════════════════════════════════╗</field>
+                                                                                      </block>
+                                                                                    </value>
+                                                                                    <next>
+                                                                                      <block type="text_print">
+                                                                                        <value name="TEXT">
+                                                                                          <block type="text">
+                                                                                            <field name="TEXT">║   🤖 TRADING BOT INITIALIZED v2.1    ║</field>
+                                                                                          </block>
+                                                                                        </value>
+                                                                                        <next>
+                                                                                          <block type="text_print">
+                                                                                            <value name="TEXT">
+                                                                                              <block type="text">
+                                                                                                <field name="TEXT">╚════════════════════════════════════════╝</field>
+                                                                                              </block>
+                                                                                            </value>
+                                                                                            <next>
+                                                                                              <block type="text_print">
+                                                                                                <value name="TEXT">
+                                                                                                  <block type="text">
+                                                                                                    <field name="TEXT"> </field>
+                                                                                                  </block>
+                                                                                                </value>
+                                                                                                <next>
+                                                                                                  <block type="text_print">
+                                                                                                    <value name="TEXT">
+                                                                                                      <block type="text">
+                                                                                                        <field name="TEXT">📋 STRATEGY PROFILE</field>
+                                                                                                      </block>
+                                                                                                    </value>
+                                                                                                    <next>
+                                                                                                      <block type="text_print">
+                                                                                                        <value name="TEXT">
+                                                                                                          <block type="text">
+                                                                                                            <field name="TEXT">   • Win Rate Target: 65%</field>
+                                                                                                          </block>
+                                                                                                        </value>
+                                                                                                        <next>
+                                                                                                          <block type="text_print">
+                                                                                                            <value name="TEXT">
+                                                                                                              <block type="text">
+                                                                                                                <field name="TEXT">   • Risk/Reward: 1:1.5</field>
+                                                                                                              </block>
+                                                                                                            </value>
+                                                                                                            <next>
+                                                                                                              <block type="text_print">
+                                                                                                                <value name="TEXT">
+                                                                                                                  <block type="text">
+                                                                                                                    <field name="TEXT"> </field>
+                                                                                                                  </block>
+                                                                                                                </value>
+                                                                                                                <next>
+                                                                                                                  <block type="text_print">
+                                                                                                                    <value name="TEXT">
+                                                                                                                      <block type="text">
+                                                                                                                        <field name="TEXT">💰 ACCOUNT DETAILS</field>
+                                                                                                                      </block>
+                                                                                                                    </value>
+                                                                                                                    <next>
+                                                                                                                      <block type="text_print">
+                                                                                                                        <value name="TEXT">
+                                                                                                                          <block type="text_join">
+                                                                                                                            <mutation items="2"></mutation>
+                                                                                                                            <value name="ADD0">
+                                                                                                                              <block type="text">
+                                                                                                                                <field name="TEXT">   • Starting Balance: $</field>
+                                                                                                                              </block>
+                                                                                                                            </value>
+                                                                                                                            <value name="ADD1">
+                                                                                                                              <block type="variables_get">
+                                                                                                                                <field name="VAR" id="startingBalance">StartingBalance</field>
+                                                                                                                              </block>
+                                                                                                                            </value>
+                                                                                                                          </block>
+                                                                                                                        </value>
+                                                                                                                        <next>
+                                                                                                                          <block type="text_print">
+                                                                                                                            <value name="TEXT">
+                                                                                                                              <block type="text_join">
+                                                                                                                                <mutation items="2"></mutation>
+                                                                                                                                <value name="ADD0">
+                                                                                                                                  <block type="text">
+                                                                                                                                    <field name="TEXT">   • Risk Per Trade: 2% ($</field>
+                                                                                                                                  </block>
+                                                                                                                                </value>
+                                                                                                                                <value name="ADD1">
+                                                                                                                                  <block type="math_arithmetic">
+                                                                                                                                    <field name="OP">MULTIPLY</field>
+                                                                                                                                    <value name="A">
+                                                                                                                                      <block type="variables_get">
+                                                                                                                                        <field name="VAR" id="startingBalance">StartingBalance</field>
+                                                                                                                                      </block>
+                                                                                                                                    </value>
+                                                                                                                                    <value name="B">
+                                                                                                                                      <block type="variables_get">
+                                                                                                                                        <field name="VAR" id="riskPercent">RiskPercent</field>
+                                                                                                                                      </block>
+                                                                                                                                    </value>
+                                                                                                                                  </block>
+                                                                                                                                </value>
+                                                                                                                              </block>
+                                                                                                                            </value>
+                                                                                                                            <next>
+                                                                                                                              <block type="text_print">
+                                                                                                                                <value name="TEXT">
+                                                                                                                                  <block type="text">
+                                                                                                                                    <field name="TEXT">)</field>
+                                                                                                                                  </block>
+                                                                                                                                </value>
+                                                                                                                                <next>
+                                                                                                                                  <block type="text_print">
+                                                                                                                                    <value name="TEXT">
+                                                                                                                                      <block type="text">
+                                                                                                                                        <field name="TEXT"> </field>
+                                                                                                                                      </block>
+                                                                                                                                    </value>
+                                                                                                                                    <next>
+                                                                                                                                      <block type="text_print">
+                                                                                                                                        <value name="TEXT">
+                                                                                                                                          <block type="text">
+                                                                                                                                            <field name="TEXT">🛡️ RISK LIMITS (8% Daily Loss)</field>
+                                                                                                                                          </block>
+                                                                                                                                        </value>
+                                                                                                                                        <next>
+                                                                                                                                          <block type="text_print">
+                                                                                                                                            <value name="TEXT">
+                                                                                                                                              <block type="text_join">
+                                                                                                                                                <mutation items="2"></mutation>
+                                                                                                                                                <value name="ADD0">
+                                                                                                                                                  <block type="text">
+                                                                                                                                                    <field name="TEXT">   • Max Daily Loss: -$</Gield>
+                                                                                                                                                  </block>
+                                                                                                                                                </value>
+                                                                                                                                                <value name="ADD1">
+                                                                                                                                                  <block type="variables_get">
+                                                                                                                                                    <field name="VAR" id="maxDailyLoss">MaxDailyLoss</field>
+                                                                                                                                                  </block>
+                                                                                                                                                </value>
+                                                                                                                                              </block>
+                                                                                                                                            </value>
+                                                                                                                                            <next>
+                                                                                                                                              <block type="text_print">
+                                                                                                                                                <value name="TEXT">
+                                                                                                                                                  <block type="text_join">
+                                                                                                                                                    <mutation items="2"></mutation>
+                                                                                                                                                    <value name="ADD0">
+                                                                                                                                                      <block type="text">
+                                                                                                                                                        <field name="TEXT">   • Soft Profit Target: +$</field>
+                                                                                                                                                      </block>
+                                                                                                                                                    </value>
+                                                                                                                                                    <value name="ADD1">
+                                                                                                                                                      <block type="variables_get">
+                                                                                                                                                        <field name="VAR" id="softProfitTarget">SoftProfitTarget</field>
+                                                                                                                                                      </block>
+                                                                                                                                                    </value>
+                                                                                                                                                  </block>
+                                                                                                                                                </value>
+                                                                                                                                                <next>
+                                                                                                                                                  <block type="text_print">
+                                                                                                                                                    <value name="TEXT">
+                                                                                                                                                      <block type="text_join">
+                                                                                                                                                        <mutation items="2"></mutation>
+                                                                                                                                                        <value name="ADD0">
+                                                                                                                                                          <block type="text">
+                                                                                                                                                            <field name="TEXT">   • Hard Profit Target: +$</field>
+                                                                                                                                                          </block>
+                                                                                                                                                        </value>
+                                                                                                                                                        <value name="ADD1">
+                                                                                                                                                          <block type="variables_get">
+                                                                                                                                                            <field name="VAR" id="maxDailyProfit">MaxDailyProfit</field>
+                                                                                                                                                          </block>
+                                                                                                                                                        </value>
+                                                                                                                                                      </block>
+                                                                                                                                                    </value>
+                                                                                                                                                    <next>
+                                                                                                                                                      <block type="text_print">
+                                                                                                                                                        <value name="TEXT">
+                                                                                                                                                          <block type="text_join">
+                                                                                                                                                            <mutation items="2"></mutation>
+                                                                                                                                                            <value name="ADD0">
+                                                                                                                                                              <block type="text">
+                                                                                                                                                                <field name="TEXT">   • Max Daily Trades: </field>
+                                                                                                                                                              </block>
+                                                                                                                                                            </value>
+                                                                                                                                                            <value name="ADD1">
+                                                                                                                                                              <block type="variables_get">
+                                                                                                                                                                <field name="VAR" id="maxDailyTrades">MaxDailyTrades</field>
+                                                                                                                                                              </block>
+                                                                                                                                                            </value>
+                                                                                                                                                          </block>
+                                                                                                                                                        </value>
+                                                                                                                                                        <next>
+                                                                                                                                                          <block type="text_print">
+                                                                                                                                                            <value name="TEXT">
+                                                                                                                                                              <block type="text">
+                                                                                                                                                                <field name="TEXT"> </field>
+                                                                                                                                                              </block>
+                                                                                                                                                            </value>
+                                                                                                                                                            <next>
+                                                                                                                                                              <block type="text_print">
+                                                                                                                                                                <value name="TEXT">
+                                                                                                                                                                  <block type="text">
+                                                                                                                                                                    <field name="TEXT">⚙️ OPERATIONAL SETTINGS</field>
+                                                                                                                                                                  </block>
+                                                                                                                                                                </value>
+                                                                                                                                                                <next>
+                                                                                                                                                                  <block type="text_print">
+                                                                                                                                                                    <value name="TEXT">
+                                                                                                                                                                      <block type="text_join">
+                                                                                                                                                                        <mutation items="4"></mutation>
+                                                                                                                                                                        <value name="ADD0">
+                                                                                                                                                                          <block type="text">
+                                                                                                                                                                            <field name="TEXT">   • Trading Hours: </field>
+                                                                                                                                                                          </block>
+                                                                                                                                                                        </value>
+                                                                                                                                                                        <value name="ADD1">
+                                                                                                                                                                          <block type="variables_get">
+                                                                                                                                                                            <field name="VAR" id="tradingStartHour">TradingStartHour</field>
+                                                                                                                                                                          </block>
+                                                                                                                                                                        </value>
+                                                                                                                                                                        <value name="ADD2">
+                                                                                                                                                                          <block type="text">
+                                                                                                                                                                            <field name="TEXT">:00 - </field>
+                                                                                                                                                                          </block>
+                                                                                                                                                                        </value>
+                                                                                                                                                                        <value name="ADD3">
+                                                                                                                                                                          <block type="variables_get">
+                                                                                                                                                                            <field name="VAR" id="tradingEndHour">TradingEndHour</field>
+                                                                                                                                                                          </block>
+                                                                                                                                                                        </value>
+                                                                                                                                                                      </block>
+                                                                                                                                                                    </value>
+                                                                                                                                                                    <next>
+                                                                                                                                                                      <block type="text_print">
+                                                                                                                                                                        <value name="TEXT">
+                                                                                                                                                                          <block type="text">
+                                                                                                                                                                            <field name="TEXT">:00 (Server Time)</field>
+                                                                                                                                                                          </block>
+                                                                                                                                                                        </value>
+                                                                                                                                                                        <next>
+                                                                                                                                                                          <block type="text_print">
+                                                                                                                                                                            <value name="TEXT">
+                                                                                                                                                                              <block type="text">
+                                                                                                                                                                                <field name="TEXT">   • News Safety: ACTIVE (Check Calendar!)</field>
+                                                                                                                                                                              </block>
+                                                                                                                                                                            </value>
+                                                                                                                                                                            <next>
+                                                                                                                                                                              <block type="text_print">
+                                                                                                                                                                                <value name="TEXT">
+                                                                                                                                                                                  <block type="text">
+                                                                                                                                                                                    <field name="TEXT">   • Initial Regime: RANGING</field>
+                                                                                                                                                                                  </block>
+                                                                                                                                                                                </value>
+                                                                                                                                                                                <next>
+                                                                                                                                                                                  <block type="text_print">
+                                                                                                                                                                                    <value name="TEXT">
+                                                                                                                                                                                      <block type="text">
+                                                                                                                                                                                        <field name="TEXT"> </field>
+                                                                                                                                                                                      </block>
+                                                                                                                                                                                    </value>
+                                                                                                                                                                                    <next>
+                                                                                                                                                                                      <block type="text_print">
+                                                                                                                                                                                        <value name="TEXT">
+                                                                                                                                                                                          <block type="text">
+                                                                                                                                                                                            <field name="TEXT">✅ System Ready v2.1 | Waiting for signals...</field>
+                                                                                                                                                                                          </block>
+                                                                                                                                                                                        </value>
+                                                                                                                                                                                        <next>
+                                                                                                                                                                                          <block type="text_print">
+                                                                                                                                                                                            <value name="TEXT">
+                                                                                                                                                                                              <block type="text">
+                                                                                                                                                                                                <field name="TEXT">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</field>
+                                                                                                                                                                                              </block>
+                                                                                                                                                                                            </value>
+                                                                                                                                                                                          </block>
+                                                                                                                                                                                        </next>
+                                                                                                                                                                                      </block>
+                                                                                                                                                                                    </next>
+                                                                                                                                                                                  </block>
+                                                                                                                                                                                </next>
+                                                                                                                                                                              </block>
+                                                                                                                                                                            </next>
+                                                                                                                                                                          </block>
+                                                                                                                                                                        </next>
+                                                                                                                                                                      </block>
+                                                                                                                                                                    </next>
+                                                                                                                                                                  </block>
+                                                                                                                                                                </next>
+                                                                                                                                                              </block>
+                                                                                                                                                            </next>
+                                                                                                                                                          </block>
+                                                                                                                                                        </next>
+                                                                                                                                                      </block>
+                                                                                                                                                    </next>
+                                                                                                                                                  </block>
+                                                                                                                                                </next>
+                                                                                                                                              </block>
+                                                                                                                                            </next>
+                                                                                                                                          </block>
+                                                                                                                                        </next>
+                                                                                                                                      </button>
+                                                                                                                                    </next>
+                                                                                                                                  </block>
+                                                                                                                                </next>
+                                                                                                                              </block>
+                                                                                                                            </next>
+                                                                                                                          </block>
+                                                                                                                        </next>
+                                                                                                                      </block>
+                                                                                                                    </next>
+                                                                                                                  </block>
+                                                                                                                </next>
+                                                                                                              </block>
+                                                                                                            </next>
+                                                                                                          </block>
+                                                                                                        </next>
+                                                                                                      </block>
+                                                                                                    </next>
+                                                                                                  </block>
+                                                                                                </next>
+                                                                                              </block>
+                                                                                            </next>
+                                                                                          </block>
+                                                                                        </next>
+                                                                                      </block>
+                                                                                    </next>
+                                                                                  </block>
+                                                                                </next>
+                                                                              </block>
+                                                                            </next>
+                                                                          </block>
+                                                                        </next>
+                                                                      </block>
+                                                                    </next>
+                                                                  </block>
+                                                                </next>
+                                                              </block>
+                                                            </next>
+                                                          </block>
+                                                        </next>
+                                                      </block>
+                                                    </next>
+                                                  </block>
+                                                </next>
+                                              </block>
+                                            </next>
+                                          </block>
+                                        </next>
+                                      </block>
+                                    </next>
+                                  </block>
+                                </next>
+                              </block>
+                            </next>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+</xml>
